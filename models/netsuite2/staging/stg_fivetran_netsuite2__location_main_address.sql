@@ -3,7 +3,7 @@
 with base as (
 
     select * 
-    from {{ ref('netsuite', 'stg_netsuite2__entity_address_tmp') }}
+    from {{ ref('netsuite', 'stg_fivetran_netsuite2__location_main_address_tmp') }}
 ),
 
 fields as (
@@ -11,8 +11,8 @@ fields as (
     select
         {{
             fivetran_utils.fill_staging_columns(
-                source_columns=adapter.get_columns_in_relation(ref('stg_netsuite2__entity_address_tmp')),
-                staging_columns=get_entityaddress_columns()
+                source_columns=adapter.get_columns_in_relation(ref('stg_fivetran_netsuite2__location_main_address_tmp')),
+                staging_columns=get_locationmainaddress_columns()
             )
         }}
     from base

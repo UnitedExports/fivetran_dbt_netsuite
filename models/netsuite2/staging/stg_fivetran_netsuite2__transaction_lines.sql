@@ -3,7 +3,7 @@
 with base as (
 
     select * 
-    from {{ ref('netsuite', 'stg_netsuite2__transaction_lines_tmp') }}
+    from {{ ref('netsuite', 'stg_fivetran_netsuite2__transaction_lines_tmp') }}
 ),
 
 fields as (
@@ -11,7 +11,7 @@ fields as (
     select
         {{
             fivetran_utils.fill_staging_columns(
-                source_columns=adapter.get_columns_in_relation(ref('stg_netsuite2__transaction_lines_tmp')),
+                source_columns=adapter.get_columns_in_relation(ref('stg_fivetran_netsuite2__transaction_lines_tmp')),
                 staging_columns=get_netsuite2_transaction_lines_columns()
             )
         }}

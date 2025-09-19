@@ -40,12 +40,12 @@ accounting_periods as (
 
 subsidiaries as (
     select * 
-    from {{ ref('netsuite', 'stg_netsuite2__subsidiaries') }}
+    from {{ ref('netsuite', 'stg_fivetran_netsuite2__subsidiaries') }}
 ),
 
 currencies as (
     select *
-    from {{ ref('netsuite', 'stg_netsuite2__currencies') }}
+    from {{ ref('netsuite', 'stg_fivetran_netsuite2__currencies') }}
 ),
 
 transaction_lines as (
@@ -55,17 +55,17 @@ transaction_lines as (
 
 classes as (
     select * 
-    from {{ ref('netsuite', 'stg_netsuite2__classes') }}
+    from {{ ref('netsuite', 'stg_fivetran_netsuite2__classes') }}
 ),
 
 locations as (
     select * 
-    from {{ ref('netsuite', 'stg_netsuite2__locations') }}
+    from {{ ref('netsuite', 'stg_fivetran_netsuite2__locations') }}
 ),
 
 departments as (
     select * 
-    from {{ ref('netsuite', 'stg_netsuite2__departments') }}
+    from {{ ref('netsuite', 'stg_fivetran_netsuite2__departments') }}
 ),
 
 income_statement as (

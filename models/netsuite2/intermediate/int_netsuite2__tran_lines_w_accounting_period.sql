@@ -2,7 +2,7 @@
 
 with transactions as (
     select * 
-    from {{ ref('netsuite', 'stg_netsuite2__transactions') }}
+    from {{ ref('netsuite', 'stg_fivetran_netsuite2__transactions') }}
 ), 
 
 transaction_lines as (

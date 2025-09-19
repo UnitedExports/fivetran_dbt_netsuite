@@ -7,7 +7,7 @@ with accounting_periods as (
 
 subsidiaries as (
     select * 
-    from {{ ref('netsuite', 'stg_netsuite2__subsidiaries') }}
+    from {{ ref('netsuite', 'stg_fivetran_netsuite2__subsidiaries') }}
 ),
 
 transaction_and_reporting_periods as ( 

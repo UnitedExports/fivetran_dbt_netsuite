@@ -40,12 +40,12 @@ accounting_periods as (
 
 subsidiaries as (
     select * 
-    from {{ ref('netsuite', 'stg_netsuite2__subsidiaries') }}
+    from {{ ref('netsuite', 'stg_fivetran_netsuite2__subsidiaries') }}
 ),
 
 currencies as (
     select *
-    from {{ ref('netsuite', 'stg_netsuite2__currencies') }}
+    from {{ ref('netsuite', 'stg_fivetran_netsuite2__currencies') }}
 ),
 
 balance_sheet as ( 
